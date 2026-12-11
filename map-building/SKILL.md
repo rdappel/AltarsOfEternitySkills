@@ -33,6 +33,9 @@ and add to it whenever Ryan teaches or approves something new. This skill is the
   second copy of one of his distinctive buildings: change it (narrower wings, no awning, other roof) so it reads as new.
 - While Claude Control is on, every map can be edited with no prompt (Ryan, 2026-12-11: turning control on is the
   permission). Editors older than that build still ask once per map; if one says no, stop and ask, never retry around it.
+- **Linking maps:** `EC map.properties map=<Map> east=<Other>` sets a neighbour and links it back (reciprocal by
+  default; `reciprocal=false` for one side only; clear with `east=`). It never saves. Only link maps Ryan asked to
+  link, and report any `replaced` link. Needs an editor built on or after 2026-12-11.
 - Exit code 3 = control is off: ask Ryan to turn on **Tools > Claude Control > Allow** (it's off after every restart).
   `busy` = he has a dialog open; wait and retry.
 
