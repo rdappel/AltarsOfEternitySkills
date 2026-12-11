@@ -1,0 +1,584 @@
+{
+ "_about": "Names for tiles Claude uses (Tileset:index). Scripts read these; when Ryan adds or changes a tile, update it here once. 'use' says when.",
+ "building.door.top": {
+  "tile": "Buildings_Exterior_001:106",
+  "use": "door, upper half (single door, and both leaves of a double door until a mirrored left leaf exists)"
+ },
+ "building.door.bottom": {
+  "tile": "Buildings_Exterior_001:114",
+  "use": "door, lower half; replaces a foundation tile"
+ },
+ "building.door.left_leaf.top": {
+  "tile": null,
+  "use": "left leaf of a double door (mirrored door) - Ryan may add; until then door.top"
+ },
+ "building.door.left_leaf.bottom": {
+  "tile": null,
+  "use": "left leaf of a double door (mirrored door) - Ryan may add; until then door.bottom"
+ },
+ "building.chimney": {
+  "tile": "Buildings_Exterior_001:35",
+  "use": "stacked on a roof's top row"
+ },
+ "building.dormer": {
+  "tiles": [
+   "Buildings_Exterior_001:69",
+   "Buildings_Exterior_001:75",
+   "Buildings_Exterior_001:81"
+  ],
+  "use": "stacked down the last 3 roof rows"
+ },
+ "building.roof.red": {
+  "rows": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    8,
+    9,
+    7
+   ],
+   [
+    16,
+    17,
+    15
+   ]
+  ],
+  "tileset": "Buildings_Exterior_001",
+  "use": "top / middle / eave rows, left-middle-right"
+ },
+ "building.roof.teal": {
+  "rows": [
+   [
+    84,
+    85,
+    86
+   ],
+   [
+    90,
+    91,
+    92
+   ],
+   [
+    98,
+    99,
+    100
+   ]
+  ],
+  "tileset": "Buildings_Exterior_001"
+ },
+ "building.stone.wall": {
+  "lmr": [
+   51,
+   52,
+   53
+  ],
+  "tileset": "Buildings_Exterior_001"
+ },
+ "building.stone.foundation": {
+  "lmr": [
+   59,
+   60,
+   61
+  ],
+  "tileset": "Buildings_Exterior_001"
+ },
+ "building.stone.window.small": {
+  "tile": "Buildings_Exterior_001:66"
+ },
+ "building.stone.window.tall": {
+  "tiles": [
+   "Buildings_Exterior_001:73",
+   "Buildings_Exterior_001:78"
+  ],
+  "use": "top over bottom; never one without the other"
+ },
+ "building.timber.rows": {
+  "rows": [
+   [
+    178,
+    179,
+    180,
+    202
+   ],
+   [
+    186,
+    187,
+    188,
+    209
+   ],
+   [
+    178,
+    179,
+    180,
+    202
+   ],
+   [
+    194,
+    195,
+    196,
+    216
+   ]
+  ],
+  "tileset": "Buildings_Exterior_001",
+  "use": "left, middle, right, post"
+ },
+ "building.timber.window": {
+  "tile": "Buildings_Exterior_001:137"
+ },
+ "building.shadow.below": {
+  "tile": "Buildings_Exterior_001:45"
+ },
+ "building.shadow.right": {
+  "tile": "Buildings_Exterior_001:43"
+ },
+ "path.worn": {
+  "tileset": "Exterior",
+  "nw": 75,
+  "n": 87,
+  "ne": 89,
+  "w": 81,
+  "c": 61,
+  "e": 80,
+  "sw": 82,
+  "s": 73,
+  "se": 94,
+  "inner_ne": 86,
+  "inner_nw": 88,
+  "inner_se": 72,
+  "inner_sw": 74,
+  "rock": 1
+ },
+ "road.border.east": {
+  "tiles": [
+   "Cobblestone:7",
+   "Cobblestone:18"
+  ],
+  "use": "a road's east border column where a worn path joins from the east (AldermereNorth variant with 18; on roads built with road.cobble use its 'e' pieces, 7+19); the path piece goes under it"
+ },
+ "road.junction.rocks": {
+  "top": "Cobblestone:17",
+  "bottom": "Cobblestone:16",
+  "use": "wear rocks stacked on the path at a road join: usually none, sometimes one (top row two cells in / bottom row one cell in)"
+ },
+ "cliff": {
+  "tileset": "Exterior",
+  "use": "ids live in scripts/cliffs.py and the rules doc's tile reference table"
+ },
+ "building.chimney.alt": {
+  "tile": "Buildings_Exterior_001:36",
+  "use": "second chimney piece (Ryan's tall-gable house)"
+ },
+ "building.gable.plaster": {
+  "tile": "Buildings_Exterior_001:112",
+  "use": "plaster fill stacked under the big front gable's pieces (Ryan's tall-gable house)"
+ },
+ "building.timber.window.small": {
+  "tile": "Buildings_Exterior_001:66",
+  "use": "small window on timber walls too (186/187 rows), as Ryan does"
+ },
+ "deco.bush.small": {
+  "tiles": [
+   "Exterior:2",
+   "Exterior:3",
+   "Exterior:4",
+   "Exterior:5"
+  ],
+  "use": "small bush (2) and flowering bushes (3, 4, 5) on the walk layer; collision: one 20 px circle centred, (x+0.1875, y+0.1875) 0.625x0.625"
+ },
+ "deco.bush": {
+  "tiles": [
+   "Tileset2:40",
+   "Tileset2:41"
+  ],
+  "use": "light / dark bush on the walk layer; collision: one 1x1 circle on the cell"
+ },
+ "deco.tree.light": {
+  "canopy": [
+   "Tileset2:8",
+   "Tileset2:9"
+  ],
+  "trunk": [
+   "Tileset2:16",
+   "Tileset2:17"
+  ],
+  "use": "canopy on Foreground over trunk on the walk layer; collision: 1x1 circles at (x,y-0.5),(x,y),(x+1,y-0.5),(x+1,y) + rect (x+0.5,y-0.5) 1x1.5"
+ },
+ "deco.tree.dark": {
+  "canopy": [
+   "Tileset2:10",
+   "Tileset2:11"
+  ],
+  "trunk": [
+   "Tileset2:18",
+   "Tileset2:19"
+  ],
+  "use": "as the light tree"
+ },
+ "deco.tree.old": {
+  "foreground": "_ 107 108 / 110 111 112 / 113 114 115 / 116 119 118",
+  "trunk": "Exterior:117",
+  "use": "3x4 on Foreground, 117 on the walk layer under the 119; collision: one 1x1 circle on the trunk, (x, y-0.09375)"
+ },
+ "fence": {
+  "tileset": "Exterior",
+  "lower": {
+   "corner_nw": 97,
+   "corner_ne": 98,
+   "post": 99,
+   "corner_sw": 104,
+   "rail": 105,
+   "corner_se": 106,
+   "end_right": 123,
+   "end_left": 122,
+   "post_end_bottom": 124
+  },
+  "upper": {
+   "corner_nw": 95,
+   "corner_ne": 96,
+   "post_start": 100,
+   "corner_sw": 101,
+   "rail": 102,
+   "corner_se": 103,
+   "end_right": 121,
+   "end_left": 120
+  },
+  "use": "wooden fence, 2 tiles tall: 'lower' pieces on the walk layer, 'upper' pieces one row above on the next layer up (Ryan, AldermereNorth x 37-42 rows 6-15). Gate opening = gap between end_right/end_left. Collision (on the walk layer, per lower-piece row r): rails y r..r+0.875 (from corner-post centre col+0.5, or col+0.3125 for bottom-left 104; to col+0.6875 at 106; end pieces stop at col+0.875 / start at col+0.125); posts 0.375 wide at col+0.3125, from the rail row down to the next rail row +0.5; a post that starts with no corner above it (a side gate, top piece 100 on the layer above) starts at its first lower-piece row's top y (Ryan's fix, AldermereNorth (42.3125,13)); 124 post end (gate's upper side) stops at y+0.625"
+ },
+ "exterior.125.ryan_only": {
+  "tiles": [
+   "Exterior:125"
+  ],
+  "use": "Ryan's: for very specific cases he places by hand. Never place it (2026-12-05)."
+ },
+ "road.cobble": {
+  "tileset": "Cobblestone",
+  "under": "Exterior:0",
+  "c": [
+   6
+  ],
+  "n": [
+   1,
+   23
+  ],
+  "s": [
+   11,
+   23
+  ],
+  "w": [
+   5,
+   19
+  ],
+  "e": [
+   7,
+   19
+  ],
+  "nw": [
+   0,
+   13
+  ],
+  "ne": [
+   2,
+   15
+  ],
+  "sw": [
+   10,
+   22
+  ],
+  "se": [
+   12,
+   24
+  ],
+  "inner_nw": [
+   5,
+   1,
+   24
+  ],
+  "inner_ne": [
+   1,
+   7,
+   22
+  ],
+  "inner_se": [
+   7,
+   11,
+   13
+  ],
+  "inner_sw": [
+   5,
+   11,
+   15
+  ],
+  "use": "Cobblestone road/plaza autotile (AldermereCenter plaza, Ryan's). Keys name the open side: n = grass to the north (top border), inner_nw = all four neighbours road but the NW diagonal grass (where a road leaves the plaza). Every piece except 'c' goes on 'under' (grass); 'c' (6) alone. ne and inner_sw were worked out by symmetry on EmberfallCenter and approved by Ryan 2026-12-05. Edges/corners off a map edge: treat the cells past the edge as road. AldermereNorth's road uses 18 instead of 19 on its side borders (an older variant)."
+ },
+ "water.open": {
+  "tile": "Water:0",
+  "use": "open water, on Background-OverlayWater over grass (Background only above a waterfall) (approved 2026-12-10)"
+ },
+ "water.bank.west": {
+  "tile": "Exterior:12",
+  "use": "river bank, land west of the water: land column, overlay (no face) (approved 2026-12-10)"
+ },
+ "water.bank.east": {
+  "tile": "Exterior:11",
+  "use": "river bank, land east of the water: land column, overlay (no face) (approved 2026-12-10)"
+ },
+ "water.face.top": {
+  "tile": "Exterior:18",
+  "use": "north bank (land above water), face top on the land cell; W5 under it (approved 2026-12-10)"
+ },
+ "water.face.bottom": {
+  "tile": "Water:5",
+  "use": "north bank face bottom on the water cell under a face top (approved 2026-12-10)"
+ },
+ "water.face.top_left_step": {
+  "tile": "Exterior:21",
+  "use": "face top, left end where the shore carries on lower to the left (E49 on its left); W14+E29 under it (approved 2026-12-10)"
+ },
+ "water.face.bottom_left_step": {
+  "tiles": [
+   "Water:14",
+   "Exterior:29"
+  ],
+  "use": "face bottom under E21 (stacked); also beside a waterfall's third row (W14 alone) (approved 2026-12-10)"
+ },
+ "water.face.top_right_step": {
+  "tile": "Exterior:22",
+  "use": "face top, right end where the shore carries on lower to the right or meets an east-bank column (E48 on its right); W15+E30 under it (approved 2026-12-10)"
+ },
+ "water.face.bottom_right_step": {
+  "tiles": [
+   "Water:15",
+   "Exterior:30"
+  ],
+  "use": "face bottom under E22 (stacked); also beside a waterfall's third row (W15 alone) (approved 2026-12-10)"
+ },
+ "water.face.left_end": {
+  "tile": "Water:3",
+  "use": "face top, left end after a diagonal (W9) or under an inner corner E48 / an east-bank column; W4 under it (approved 2026-12-10)"
+ },
+ "water.face.left_end_bottom": {
+  "tile": "Water:4",
+  "use": "face bottom under W3 (approved 2026-12-10)"
+ },
+ "water.face.right_end": {
+  "tile": "Water:6",
+  "use": "face top, right end before a down-left diagonal or a step up; W7 under it (approved 2026-12-10)"
+ },
+ "water.face.right_end_bottom": {
+  "tile": "Water:7",
+  "use": "face bottom under W6 (approved 2026-12-10)"
+ },
+ "water.diag.nw": {
+  "tiles": [
+   "Water:12",
+   "Water:13"
+  ],
+  "use": "north bank diagonal, shore going down-left (land NW): W12 on land, W13 under it; E49 left of the W12 (approved 2026-12-10)"
+ },
+ "water.diag.ne": {
+  "tiles": [
+   "Water:9",
+   "Water:10"
+  ],
+  "use": "north bank diagonal, shore going down-right (land NE): W9 on land, W10 under it; E48 right of the W9 (approved 2026-12-10)"
+ },
+ "water.corner.inner_nw": {
+  "tile": "Exterior:49",
+  "use": "land cell with water only to its SE: top of a 12 column, left of W12 / E21 (approved 2026-12-10)"
+ },
+ "water.corner.inner_ne": {
+  "tile": "Exterior:48",
+  "use": "land cell with water only to its SW: top of an 11 column, right of W9 / E22 (approved 2026-12-10)"
+ },
+ "water.lip": {
+  "tiles": [
+   "Water:0",
+   "Exterior:7"
+  ],
+  "use": "south bank (land below water): north-edge piece stacked on the water cell above the land (approved 2026-12-10)"
+ },
+ "water.lip.left_end": {
+  "tiles": [
+   "Water:0",
+   "Exterior:16"
+  ],
+  "use": "south bank lip, left end; E46 on the land cell to its left (approved 2026-12-10)"
+ },
+ "water.lip.right_end": {
+  "tiles": [
+   "Water:0",
+   "Exterior:8"
+  ],
+  "use": "south bank lip, right end (step down going east); E46 under it (approved 2026-12-10)"
+ },
+ "water.lip.step_up_corner": {
+  "tiles": [
+   "Water:0",
+   "Exterior:6"
+  ],
+  "use": "south bank stepping up going east: W0+E6 with E45 under it and W0+E13 left of that E45 (approved 2026-12-10)"
+ },
+ "water.lip.before_inner": {
+  "tiles": [
+   "Water:0",
+   "Exterior:13"
+  ],
+  "use": "south bank lip just before an inner corner E45 in the same row (approved 2026-12-10)"
+ },
+ "water.lip.inner_sw": {
+  "tile": "Exterior:46",
+  "use": "south bank inner corner on land (water to its N/NE); under a W0+E8, left of W0+E16 / W0+E10 (approved 2026-12-10)"
+ },
+ "water.lip.inner_se": {
+  "tile": "Exterior:45",
+  "use": "south bank inner corner on land (water to its N/NW); under a W0+E6, right of W0+E13 / W0+E9 (approved 2026-12-10)"
+ },
+ "water.lip.diag_down_right": {
+  "tiles": [
+   "Water:0",
+   "Exterior:10"
+  ],
+  "use": "south bank diagonal, land SW: E46 on land left of it each row (a 15 instead where a 12 column follows below) (approved 2026-12-10)"
+ },
+ "water.lip.diag_down_left": {
+  "tiles": [
+   "Water:0",
+   "Exterior:9"
+  ],
+  "use": "south bank diagonal, land SE: E45 on the land cell right of it each row (approved 2026-12-10)"
+ },
+ "water.lip.turn_west_column": {
+  "tiles": [
+   "Water:0",
+   "Exterior:14"
+  ],
+  "use": "lip turning down into an east-bank (11) column below it (approved 2026-12-10)"
+ },
+ "water.lip.turn_east_column": {
+  "tiles": [
+   "Water:0",
+   "Exterior:15"
+  ],
+  "use": "lip turning down into a west-bank (12) column below it (approved 2026-12-10)"
+ },
+ "water.waterfall": {
+  "rows": [
+   [
+    16,
+    20,
+    24
+   ],
+   [
+    17,
+    21,
+    25
+   ],
+   [
+    18,
+    22,
+    26
+   ],
+   [
+    19,
+    23,
+    27
+   ]
+  ],
+  "tileset": "Water",
+  "use": "3x4 waterfall falling from a cliff; last row is the foam on the river below (approved 2026-12-10)"
+ },
+ "bridge.top_down": {
+  "tiles": [
+   "Bridges:21",
+   "Bridges:22",
+   "Bridges:23"
+  ],
+  "use": "top-down bridge: 21 left rail / 22 deck / 23 right rail, on Layer 1 (never the water overlay); rows from the north bank's face-top row (E18 row) to the last water row, so it covers the face too (Ryan's fix, EmberfallCenter x 53-56 rows 16-20, 2026-12-10)"
+ },
+ "bridge.side": {
+  "rows": [
+   [
+    18
+   ],
+   [
+    19
+   ],
+   [
+    24,
+    25,
+    29
+   ],
+   [
+    35
+   ]
+  ],
+  "tileset": "Bridges",
+  "use": "side-view bridge on Layer 1: deck 18 over 19, 24/25.../29 under it, 35 post below; Bridges 30 stacked on the water at its foot (Ryan, EmberfallCenter x 20-23) (approved 2026-12-10)"
+ },
+ "bridge.stone_grey": {
+  "tiles": [
+   "Bridges:36",
+   "Bridges:37",
+   "Bridges:38",
+   "Bridges:39",
+   "Bridges:40",
+   "Bridges:41",
+   "Bridges:42",
+   "Bridges:43",
+   "Bridges:44",
+   "Bridges:45",
+   "Bridges:46",
+   "Bridges:47",
+   "Bridges:48",
+   "Bridges:49",
+   "Bridges:50",
+   "Bridges:51",
+   "Bridges:52",
+   "Bridges:53"
+  ],
+  "use": "grey stone bridge with arches: same rules as the wooden bridges (Ryan, 2026-12-10); exact pieces not learned yet, learn from his first one"
+ },
+ "bridge.stone_pale": {
+  "tiles": [
+   "Bridges:54",
+   "Bridges:55",
+   "Bridges:56",
+   "Bridges:57",
+   "Bridges:58",
+   "Bridges:59",
+   "Bridges:60",
+   "Bridges:61",
+   "Bridges:62",
+   "Bridges:63",
+   "Bridges:64",
+   "Bridges:65",
+   "Bridges:66",
+   "Bridges:67",
+   "Bridges:68",
+   "Bridges:69",
+   "Bridges:70",
+   "Bridges:71"
+  ],
+  "use": "pale stone bridge with arches: same rules as the wooden bridges (Ryan, 2026-12-10); exact pieces not learned yet, learn from his first one"
+ },
+ "bridge.plaques": {
+  "tiles": [
+   "Bridges:13",
+   "Bridges:14",
+   "Bridges:16",
+   "Bridges:31",
+   "Bridges:34"
+  ],
+  "use": "small plaques: not in use yet (Ryan, 2026-12-10); never place"
+ },
+ "interior.pending": {
+  "tiles": [
+   "Interior:24",
+   "Interior:25"
+  ],
+  "use": "interior tilesets (Bar new; Interior 24-25 added, look blank): interiors are coming soon; don't use or catalogue until Ryan starts that work"
+ }
+}

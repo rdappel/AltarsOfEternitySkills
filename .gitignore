@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+
+# Which map cells Claude last wrote, per map. Local working state, rewritten on every map edit.
+map-building/data/ledger/
