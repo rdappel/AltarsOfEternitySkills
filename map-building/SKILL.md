@@ -31,9 +31,8 @@ and add to it whenever Ryan teaches or approves something new. This skill is the
 - **Single doors on ordinary houses.** Double doors only on big or public buildings (12+ wide, like the inn).
 - **No signs** (shop signs, building markers): Ryan places those; strip them from anything copied. Don't make a
   second copy of one of his distinctive buildings: change it (narrower wings, no awning, other roof) so it reads as new.
-- `map.describe` -> `editable` is false until the first edit this session asks Ryan (the prompt appears on that edit):
-  false before any edit is normal, so proceed and tell him a prompt is coming. Only a `permission_denied` result means
-  he declined: stop and ask; never retry around it.
+- While Claude Control is on, every map can be edited with no prompt (Ryan, 2026-12-11: turning control on is the
+  permission). Editors older than that build still ask once per map; if one says no, stop and ask, never retry around it.
 - Exit code 3 = control is off: ask Ryan to turn on **Tools > Claude Control > Allow** (it's off after every restart).
   `busy` = he has a dialog open; wait and retry.
 

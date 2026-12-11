@@ -8,7 +8,7 @@ description: Check an Altars of Eternity map in Ryan's editor for known tile mis
 Checks one map open in Ryan's KE.Editor (through Claude Control) for known mistakes, fixes the sure ones live, and
 points at everything with Claude Tags. The map-building skill's rules apply: read its Hard rules first
 (`C:\Users\Ryan\.claude\skills\map-building\SKILL.md`). In particular: never save, send edits only through
-`mapio.safe_batch` (the script does), and stop if control is off (exit code 3) or the edit prompt is declined.
+`mapio.safe_batch` (the script does), and stop if control is off (exit code 3).
 
 ## Run it
 1. The map: the one Ryan names. With none named, the active map (`EC map.selection` -> `map`).
