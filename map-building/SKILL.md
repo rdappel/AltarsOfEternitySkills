@@ -36,6 +36,9 @@ and add to it whenever Ryan teaches or approves something new. This skill is the
 - **Linking maps:** `EC map.properties map=<Map> east=<Other>` sets a neighbour and links it back (reciprocal by
   default; `reciprocal=false` for one side only; clear with `east=`). It never saves. Only link maps Ryan asked to
   link, and report any `replaced` link. Needs an editor built on or after 2026-12-11.
+- **Objects:** `object.add` / `object.update` place and change layer changers, transporter pairs (`type=transporter ... destination=<Map>`)
+  and scene triggers of any size (`width`/`height`); see docs/claude-control.md. Editor built on or after 2026-12-12.
+- **Exporting:** `map.export` / `scene.export` only when Ryan's task calls for it; they write the game files, never save.
 - Exit code 3 = control is off: ask Ryan to turn on **Tools > Claude Control > Allow** (it's off after every restart).
   `busy` = he has a dialog open; wait and retry.
 
@@ -80,7 +83,7 @@ Starting, handling and stopping the listener for Ryan's **Ask Claude** button is
    `run_batch(diff_ops(...))` directly.
 5. **Render and look.** Fix what looks wrong with a small follow-up batch built the same way (diff from a fresh read).
 6. **Report** in plain language: what was built, what was removed and why, any call I made where his intent was
-   unclear, what he must do (collision, layer changers, saving), and numbered questions with a recommendation each.
+   unclear, what he must do (collision, saving), and numbered questions with a recommendation each.
 
 ## Tile names (`data/tiles.json`)
 Scripts use tile *names* from the catalogue (`catalogue.tile("building.door.top")`), not bare numbers, so a new or
