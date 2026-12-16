@@ -80,7 +80,8 @@ def read(map_name, x, y, w, h, names=None):
     """Read a rectangle of every (or the named) layer into a State."""
     st = {}
     for n in names or layers(map_name):
-        r = ec("map.cells", f"map={map_name}", f"layer={n}", f"x={x}", f"y={y}", f"width={w}", f"height={h}", "format=list")
+        # As a JSON string: a bare layer=1 is the layer at index 1, not the layer called "1" (BeyondTheGate).
+        r = ec("map.cells", f"map={map_name}", f"layer={json.dumps(n)}", f"x={x}", f"y={y}", f"width={w}", f"height={h}", "format=list")
         st[n] = {(c["x"], c["y"]): [tile_str(t) for t in c["tiles"]] for c in r["cells"]}
     st["_box"] = (x, y, w, h)
     return st
