@@ -80,3 +80,11 @@ def misaligned(Q):
             a, b = (i(x - 1, y), i(x + 1, y)), (i(x - 1, y + 1), i(x + 1, y + 1))
             if a in ((False, True), (True, False)) and b == (a[1], a[0]): bad.append(((x, y), (x, y + 1)))
     return bad
+
+
+def double_corners(Q):
+    """Cells with two open diagonals: the tileset has no piece for them, so one corner stays square (BeyondTheGate,
+    2026-12-16, on a 2-high diagonal lane). Returns them; fix by adding the path cell on one of the open diagonals."""
+    i = lambda a, b: (a, b) in Q
+    return sorted((x, y) for (x, y) in Q if i(x, y-1) and i(x, y+1) and i(x-1, y) and i(x+1, y)
+                  and sum(not i(x + a, y + b) for a in (-1, 1) for b in (-1, 1)) > 1)

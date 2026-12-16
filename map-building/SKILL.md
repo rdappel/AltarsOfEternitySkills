@@ -106,6 +106,7 @@ plan = mapio.clone(st)
   (must be empty), `cliffs.straight_runs(up, lo)` (runs over 4) and `cliffs.tight_curves(lo)` (two curves back to back;
   must be empty). `cliffs.mask(rows, x0, y0)` turns ASCII into cells.
   Autotile the whole level including its existing part near the edit, then paint only the cells in your window.
+- `cliffs.bank_joins(plan[layer])`: water-bank pieces that don't meet their neighbour; must be empty after any bank work.
 - `paths.tiles(Q, virtual)`: worn cobblestone (Background). Put the door's wall-row cells and the road column where a
   path joins in `virtual` so the path runs right up to them. Where a path meets the road use `paths.road_junction(Q, border_x, rows)`
   (Ryan's way: the road border stays, the path piece goes under it; wear rocks are random, usually none).
@@ -113,6 +114,7 @@ plan = mapio.clone(st)
   and the road cells just past them in the set used for choosing pieces, then each border cell = [path piece] + its
   own Cobblestone border tiles (AldermereCenter house paths, 2026-12-04).
   `paths.lane(x0, x1, top, height)` and `paths.rect(...)` build Q; keep Q at least 2 wide.
+  `assert not paths.double_corners(Q)` too (a 2-high diagonal lane leaves square notches; include the virtual cells).
   `assert not paths.misaligned(Q)` before sending (a printed warning got missed once): a band that shifts a row needs a transition column where both rows are path.
   Every door a path reaches goes in `virtual` (its cell and the ones either side), also when re-picking pieces later.
 - `buildings.stone_house(...)` / `buildings.timber_house(...)` -> (layers dict, door cell); `buildings.stack_onto(plan, parts)`.

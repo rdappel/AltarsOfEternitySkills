@@ -100,3 +100,15 @@ def tight_curves(lo):
     one) look wrong; put at least one straight face piece (18) between them. Returns the offending left cells."""
     left, right = (17, 20), (19, 23)
     return sorted(k for k, v in lo.items() if v[0] in left and lo.get((k[0] + 1, k[1]), [None])[0] in right)
+
+
+def bank_joins(cells):
+    """Water banks whose curved end doesn't meet the piece beside it. cells: one layer's {(x, y): ["Tileset:n", ...]}.
+    Water 3 / 6 (over 4 / 7) go beside a flat face (Exterior 18/21/22), 9 / 12 (over 10 / 13) beside the next step
+    (48 / 49). Returns [(cell, piece there, piece wanted)]; checked on Ryan's banks on BeyondTheGate, 2026-12-16."""
+    flat = {"Exterior:18", "Exterior:21", "Exterior:22"}
+    wrong = {"Water:9": (1, flat, "Water:3"), "Water:3": (1, {"Exterior:48"}, "Water:9"),
+             "Water:12": (-1, flat, "Water:6"), "Water:6": (-1, {"Exterior:49"}, "Water:12")}
+    top = lambda k: cells[k][-1].split("@")[0] if cells.get(k) else None
+    return [(k, top(k), wrong[top(k)][2]) for k in sorted(cells)
+            if top(k) in wrong and top((k[0] + wrong[top(k)][0], k[1])) in wrong[top(k)][1]]
