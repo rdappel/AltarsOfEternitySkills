@@ -1,0 +1,327 @@
+{
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "defaultAnimation": "IdleDown",
+  "animationGroups": [
+    {
+      "name": "IdleDown",
+      "frameIndices": [
+        0
+      ],
+      "frameDurations": [
+        9500
+      ],
+      "frameRandomness": [
+        5000
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "IdleUp",
+      "frameIndices": [
+        8
+      ],
+      "frameDurations": [
+        9500
+      ],
+      "frameRandomness": [
+        5000
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "IdleRight",
+      "frameIndices": [
+        16
+      ],
+      "frameDurations": [
+        9500
+      ],
+      "frameRandomness": [
+        5000
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "IdleLeft",
+      "frameIndices": [
+        24
+      ],
+      "frameDurations": [
+        9500
+      ],
+      "frameRandomness": [
+        9500
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "WalkDown",
+      "frameIndices": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "frameDurations": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "WalkUp",
+      "frameIndices": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "frameDurations": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "WalkRight",
+      "frameIndices": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "frameDurations": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "WalkLeft",
+      "frameIndices": [
+        56,
+        57,
+        58,
+        59,
+        60,
+        61
+      ],
+      "frameDurations": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "RunDown",
+      "frameIndices": [
+        32,
+        33,
+        38,
+        35,
+        36,
+        39
+      ],
+      "frameDurations": [
+        80,
+        55,
+        125,
+        80,
+        55,
+        125
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "RunUp",
+      "frameIndices": [
+        40,
+        41,
+        46,
+        43,
+        44,
+        47
+      ],
+      "frameDurations": [
+        80,
+        55,
+        125,
+        80,
+        55,
+        125
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "RunRight",
+      "frameIndices": [
+        48,
+        49,
+        54,
+        51,
+        52,
+        55
+      ],
+      "frameDurations": [
+        80,
+        55,
+        125,
+        80,
+        55,
+        125
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "RunLeft",
+      "frameIndices": [
+        56,
+        57,
+        62,
+        59,
+        60,
+        63
+      ],
+      "frameDurations": [
+        80,
+        55,
+        125,
+        80,
+        55,
+        125
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "PushDown",
+      "frameIndices": [
+        1,
+        2
+      ],
+      "frameDurations": [
+        300,
+        300
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "PushUp",
+      "frameIndices": [
+        9,
+        10
+      ],
+      "frameDurations": [
+        300,
+        300
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "PushRight",
+      "frameIndices": [
+        17,
+        18
+      ],
+      "frameDurations": [
+        300,
+        300
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "PushLeft",
+      "frameIndices": [
+        25,
+        26
+      ],
+      "frameDurations": [
+        300,
+        300
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "PullDown",
+      "frameIndices": [
+        3,
+        4
+      ],
+      "frameDurations": [
+        300,
+        300
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "PullUp",
+      "frameIndices": [
+        11,
+        12
+      ],
+      "frameDurations": [
+        300,
+        300
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "PullRight",
+      "frameIndices": [
+        19,
+        20
+      ],
+      "frameDurations": [
+        300,
+        300
+      ],
+      "frameDuration": 100
+    },
+    {
+      "name": "PullLeft",
+      "frameIndices": [
+        27,
+        28
+      ],
+      "frameDurations": [
+        300,
+        300
+      ],
+      "frameDuration": 100
+    }
+  ],
+  "collisionCircle": {
+    "x": 32,
+    "y": 40,
+    "radius": 8
+  },
+  "overworld": {
+    "kind": 0,
+    "isPending": false,
+    "animationSetId": "base",
+    "moveSpeed": 1,
+    "priceMultiplier": 1
+  }
+}

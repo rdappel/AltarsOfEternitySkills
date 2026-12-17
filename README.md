@@ -11,6 +11,7 @@ how to do one kind of task, plus any scripts and data it needs.
 | [map-check](map-check/SKILL.md) | Checks a map for known tile mistakes, fixes the sure ones and tags them | KE.Editor |
 | [listen](listen/SKILL.md) | Turns the listener for the editor's Ask Claude button on or off | KE.Editor |
 | [portrait-forge](portrait-forge/SKILL.md) | Crops, resizes and files character portraits | portrait-forge CLI |
+| [create-game-character](create-game-character/SKILL.md) | Makes in-game characters from the spritesheets, headshots and wiki names | AltarsOfEternity |
 | [add-character](add-character/SKILL.md) | Adds a character to the wiki | Wiki |
 | [update-character](update-character/SKILL.md) | Changes a character's wiki details | Wiki |
 | [rename-character](rename-character/SKILL.md) | Renames a character and fixes the references to them | Wiki |
@@ -24,7 +25,7 @@ repo, so there is only one copy to edit. In PowerShell, from the root of this re
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-'map-building', 'map-check', 'listen', 'portrait-forge',
+'map-building', 'map-check', 'listen', 'portrait-forge', 'create-game-character',
 'add-character', 'update-character', 'rename-character' | ForEach-Object {
     New-Item -ItemType Junction -Path "$HOME\.claude\skills\$_" -Target "$PWD\$_"
 }
