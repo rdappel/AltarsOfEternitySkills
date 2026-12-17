@@ -40,6 +40,11 @@ def actor_id(name):
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
+def dialog_id(name):
+    """Ryan's dialog ids are the name with dashes: "Maelis Hale-Arden" -> maelis-hale-arden."""
+    return actor_id(name).replace("_", "-")
+
+
 def to_json(value):
     """JSON as the editor's serializer writes it (2 spaces, CRLF, its escapes), so a file keeps its other lines."""
     text = json.dumps(value, indent=2, ensure_ascii=False)
@@ -161,24 +166,24 @@ def survey(project, content):
 
 def new_character(entry, template):
     name, folder = entry["wiki"]["name"], entry["folder"]
-    sheet, dialog_id = f"{folder}.png", actor_id(name)
+    sheet, dialog = f"{folder}.png", dialog_id(name)
     portraits = rf"{CONTENT_FROM_PROJECT}\Images\Characters\{folder}"
     named = [{"name": head.stem.lower(), "portraitPath": rf"{portraits}\{head.name}"}
              for head in entry["heads"] if head.name != "Default.png"]
-    dialog = {"kind": DIALOG, "isPending": False, "animationSetId": "", "dialogId": dialog_id,
+    speech = {"kind": DIALOG, "isPending": False, "animationSetId": "", "dialogId": dialog,
               "portraitPath": rf"{portraits}\Default.png", "moveSpeed": 1, "priceMultiplier": 1}
     if named:
-        dialog["namedPortraits"] = named
-    dialog["displayName"] = entry["wiki"]["display"]
+        speech["namedPortraits"] = named
+    speech["displayName"] = entry["wiki"]["display"]
     return {
         "name": name, "sourceImage": sheet,
         "frameWidth": template["frameWidth"], "frameHeight": template["frameHeight"],
         "defaultAnimation": template["defaultAnimation"], "animationGroups": template["animationGroups"],
         "collisionCircle": template["collisionCircle"],
         "binaryExportFilePath": rf"{CONTENT_FROM_PROJECT}\Characters\{folder}.kecharbin",
-        "dialogId": dialog_id, "portraitPath": rf"{portraits}\Default.png",
+        "dialogId": dialog, "portraitPath": rf"{portraits}\Default.png",
         "animationSets": [{"id": "base", "sourceImage": sheet, "animationGroups": template["animationGroups"]}],
-        "components": [template["overworld"], dialog],
+        "components": [template["overworld"], speech],
     }
 
 

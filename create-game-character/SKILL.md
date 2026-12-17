@@ -14,9 +14,11 @@ whenever Ryan adds sheets: it makes only what is missing.
   name", else the nickname in the wiki's name ("Grav"), else the first name.
 - The sheet beside it as `<Folder>.png`, in `Characters/Non-Playable/`.
 - **Overworld**: the standard 20 animations, speed and collision circle (`template.json`, from Arlo Hale).
-- **Dialog**: id = the actor id (`rowan_kest`), the default portrait, and a named portrait per extra headshot.
+- **Dialog**: id = the name with dashes (`rowan-kest`; Ryan, 2026-12-17), the default portrait, and a named portrait per
+  extra headshot. Scenes still use the actor id, `#rowan_kest`.
+- **A starting dialog** with that id (step 5).
 - **Nothing else.** NPCs have no stats. Battle, Merchant, affinities and the rest only when Ryan asks, and he sets them in
-  the editor. Never write dialog lines or place characters on maps as part of this.
+  the editor. Never place characters on maps as part of this.
 
 A character with a headshot but no sheet waits for its sheet (Ryan, 2026-12-17). No placeholder bodies.
 
@@ -35,12 +37,18 @@ A character with a headshot but no sheet waits for its sheet (Ryan, 2026-12-17).
    - One on a shared or larger placeholder gets its own `<Folder>.png` and the standard animations. Its other components
      stay as they are.
    - `--apply` also copies those characters' missing or newer portraits into the game's `Content/Images/Characters`.
-5. **Check and export** with `KE.Editor/tools/ExportCompare` (build it in Release):
+5. **Starting dialogs**, with the editor still closed. Append `{id, folderPath: "", pages, variants: []}` to `dialogs` in the
+   `.keproject` for each new character (back it up first; load it with `json` and write it with the script's `to_json`,
+   which gives the editor's exact layout). Two short pages in the voice of the wiki's Personality and Sample Dialogue,
+   like Ryan's own lines. Colour tags as he uses them (`<character>`, `<faction>`). Don't invent canon or give away a
+   secret the wiki says others don't know. Show Ryan the lines. Don't write `Content/Dialogs` files: Export All would then
+   skip them as changed outside the editor.
+6. **Check and export** with `KE.Editor/tools/ExportCompare` (build it in Release):
    `ExportCompare export <project.keproject> <scratch folder>` must fail nothing. Run it before step 4 too, and
    `ExportCompare compare <before> <after>` must show only the characters you meant to change.
-6. Copy only those characters' `.kecharbin` files to `AltarsGame/AltarsGame/Content/Characters/`, under the file name in each
+7. Copy only those characters' `.kecharbin` files to `AltarsGame/AltarsGame/Content/Characters/`, under the file name in each
    one's `binaryExportFilePath` (`AldenHarker.kecharbin`; ExportCompare names them "Alden Harker.kecharbin").
-7. Report. Leave the content uncommitted: Ryan commits it.
+8. Report. Leave the content uncommitted: Ryan commits it. He runs File > Export > Export All for the dialogs.
 
 To try something out, copy the project and give `--project <copy> --content <a Content copy> --backup <folder>`.
 
