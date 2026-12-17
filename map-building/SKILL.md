@@ -39,7 +39,8 @@ and add to it whenever Ryan teaches or approves something new. This skill is the
 - **Objects:** `object.add` / `object.update` place and change layer changers, transporter pairs (`type=transporter ... destination=<Map>`)
   and scene triggers of any size (`width`/`height`); see docs/claude-control.md. Editor built on or after 2026-12-12.
 - **Exporting:** `map.export` / `scene.export` only when Ryan's task calls for it; they write the game files, never save.
-- Exit code 3 = control is off: ask Ryan to turn on **Tools > Claude Control > Allow** (it's off after every restart).
+- Exit code 3 = no connection. The editor answers one client at a time, so while other agents work it may only be
+  busy: `mapio.ec` retries for a minute; when calling EditorClient directly, try again a few times. Still 3: control is off, ask Ryan to turn on **Tools > Claude Control > Allow** (it's off after every restart).
   `busy` = he has a dialog open; wait and retry.
 
 ## Ask Claude button (main session only, not map agents)

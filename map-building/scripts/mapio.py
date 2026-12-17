@@ -10,24 +10,35 @@ EDITOR = r"C:\Users\Ryan\Desktop\Game Projects\RPG\KE.Editor"
 CLIENT = os.path.join(EDITOR, r"tools\EditorClient\bin\Release\net10.0\EditorClient.dll")
 
 
-def ec(op, *args, timeout=120, busy_retries=10):
+class NoConnection(RuntimeError):
+    """The client couldn't open the editor's pipe, so nothing was sent."""
+
+
+def ec(op, *args, timeout=120, busy_retries=10, connect_wait=60):
     """Run one EditorClient op (key=value args). Returns the parsed JSON; raises on exit != 0.
-    `busy` (Ryan mid-drag or in a dialog) is retried a few times, 3 s apart; nothing is applied while busy."""
-    import time
-    for _ in range(busy_retries):
+    `busy` (Ryan mid-drag or in a dialog) is retried a few times, 3 s apart; nothing is applied while busy.
+    The editor answers one client at a time, so with several agents at work a connection can fail while control is on:
+    that is retried for `connect_wait` seconds (nothing was sent, so it is safe) before control counts as off."""
+    import random, time
+    give_up = time.monotonic() + connect_wait
+    busy = 0
+    while True:
         try:
             return _ec(op, *args, timeout=timeout)
+        except NoConnection:
+            if time.monotonic() >= give_up: raise
+            time.sleep(random.uniform(0.2, 1.0))
         except RuntimeError as e:
-            if '"busy"' not in str(e): raise
+            if '"busy"' not in str(e) or busy >= busy_retries: raise
+            busy += 1
             time.sleep(3)
-    return _ec(op, *args, timeout=timeout)
 
 
 def _ec(op, *args, timeout=120):
     cmd = ["dotnet", CLIENT, "--compact", "--timeout", str(timeout), op, *args]
     p = subprocess.run(cmd, capture_output=True, text=True, cwd=EDITOR)
     if p.returncode == 3:
-        raise RuntimeError("Claude Control is off: ask Ryan to turn on Tools > Claude Control > Allow")
+        raise NoConnection("Claude Control is off, or the editor stayed busy with other clients: ask Ryan to turn on Tools > Claude Control > Allow")
     out = p.stdout.strip()
     data = json.loads(out) if out.startswith("{") else None
     if p.returncode != 0 or not data or not data.get("ok"):
