@@ -130,9 +130,18 @@ def run_batch(ops, path=None, timeout=600):
     """Send ops as one atomic batch (all or nothing; Ryan's Ctrl+Z takes it back). Returns the step count."""
     if not ops:
         return 0
-    path = path or os.path.join(tempfile.gettempdir(), "claude-map-batch.json")
-    json.dump({"atomic": True, "ops": ops}, open(path, "w"))
-    return ec("batch", path, timeout=timeout)["steps"]
+    # A file of its own per batch: agents working at the same time must never send each other's ops.
+    own = path is None
+    if own:
+        fd, path = tempfile.mkstemp(prefix="claude-map-batch-", suffix=".json")
+        os.close(fd)
+    try:
+        with open(path, "w") as f:
+            json.dump({"atomic": True, "ops": ops}, f)
+        return ec("batch", path, timeout=timeout)["steps"]
+    finally:
+        if own:
+            os.remove(path)
 
 
 def render(map_name, out, x=None, y=None, w=None, h=None, scale=1, **flags):
